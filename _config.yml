@@ -7,6 +7,15 @@ theme: jekyll-theme-primer
 markdown: kramdown
 permalink: /blog/:title/
 
+# Each talk and project is one Markdown file with its own page, edited in Decap
+collections:
+  talks:
+    output: true
+    permalink: /talks/:name/
+  projects:
+    output: true
+    permalink: /projects/:name/
+
 future: true
 show_drafts: false
 
@@ -16,3 +25,13 @@ defaults:
       type: "posts"
     values:
       layout: "post"
+  - scope:
+      path: ""
+      type: "talks"
+    values:
+      layout: "talk"
+  - scope:
+      path: ""
+      type: "projects"
+    values:
+      layout: "project"

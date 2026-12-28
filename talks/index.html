@@ -1,0 +1,21 @@
+---
+layout: default
+title: "Talks | Digvijay Chauhan"
+description: "Talks and sessions by Digvijay Chauhan."
+---
+
+<div class="band">
+  <div class="wrap">
+    <h1>Talks</h1>
+    <p class="lede">Sessions I have given or am about to give.</p>
+  </div>
+</div>
+
+<div class="wrap page-body narrow">
+  {% assign talks = site.talks | sort: "date" | reverse %}
+  {% for talk in talks %}
+    {% include ticket.html talk=talk %}
+  {% else %}
+    <p>Nothing published yet.</p>
+  {% endfor %}
+</div>

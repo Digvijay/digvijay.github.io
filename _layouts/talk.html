@@ -1,0 +1,54 @@
+---
+layout: default
+---
+
+<div class="band band-post">
+  <div class="wrap">
+    <div class="kicker">
+      <span>Talk</span>
+      <span class="upcoming" data-upcoming="{{ page.date | date: '%Y-%m-%d' }}" hidden>Upcoming</span>
+    </div>
+    <h1>{{ page.title }}</h1>
+    {% if page.description and page.description != "" %}
+      <p class="lede">{{ page.description }}</p>
+    {% endif %}
+  </div>
+</div>
+
+<div class="wrap page-body narrow">
+  <div class="ticket ticket-summary">
+    <div class="ticket-stub">
+      <span class="ticket-day">{{ page.date | date: "%d" }}</span>
+      <span>{{ page.date | date: "%b %Y" }}</span>
+    </div>
+    <div class="ticket-body">
+      {% if page.event and page.event != "" %}<h2>{{ page.event }}</h2>{% endif %}
+      {% if page.location and page.location != "" %}<p>{{ page.location }}</p>{% endif %}
+      <div class="actions">
+        {% if page.slides and page.slides != "" %}<a class="button" href="{{ page.slides }}">Slides</a>{% endif %}
+        {% if page.recording and page.recording != "" %}<a class="button" href="{{ page.recording }}">Recording</a>{% endif %}
+        {% if page.code and page.code != "" %}<a class="button" href="{{ page.code }}">Code</a>{% endif %}
+      </div>
+    </div>
+  </div>
+
+  {% assign has_image = false %}
+  {% if page.image and page.image != "" %}{% assign has_image = true %}{% endif %}
+  {% assign text = content | strip %}
+  {% if has_image or text != "" %}
+    <article class="card">
+      {% if has_image %}<img src="{{ page.image }}" alt="" class="hero-img">{% endif %}
+      <div class="prose">{{ content }}</div>
+    </article>
+  {% endif %}
+
+  {% if page.tags and page.tags.size > 0 %}
+    <div class="tags">
+      {% for tag in page.tags %}<span class="tag">#{{ tag }}</span>{% endfor %}
+    </div>
+  {% endif %}
+
+  <p class="back"><a href="/talks/">All talks</a></p>
+</div>
+
+{% include mermaid.html %}

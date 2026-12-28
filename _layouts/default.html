@@ -40,6 +40,12 @@
           <a href="/" {% if page.url == '/' or page.url contains '/blog/' %}aria-current="page"{% endif %}>Blog</a>
           <a href="/about/" {% if page.url == '/about/' %}aria-current="page"{% endif %}>About</a>
           <a href="/speaker/" {% if page.url == '/speaker/' %}aria-current="page"{% endif %}>Speaker</a>
+          {% if site.talks.size > 0 %}
+            <a href="/talks/" {% if page.url contains '/talks/' %}aria-current="page"{% endif %}>Talks</a>
+          {% endif %}
+          {% if site.projects.size > 0 %}
+            <a href="/projects/" {% if page.url contains '/projects/' %}aria-current="page"{% endif %}>Projects</a>
+          {% endif %}
         </nav>
         <div class="header-icons">
           <a href="https://www.linkedin.com/in/digvijay" target="_blank" rel="noopener" aria-label="LinkedIn">
@@ -92,6 +98,12 @@
       });
       document.addEventListener('click', (e) => {
         if (!e.target.closest('.site-header')) setMenu(false);
+      });
+
+      // Checked in the browser so the label stays right between deploys
+      const today = new Date().toLocaleDateString('sv-SE');
+      document.querySelectorAll('[data-upcoming]').forEach((el) => {
+        el.hidden = el.dataset.upcoming < today;
       });
     })();
   </script>

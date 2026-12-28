@@ -23,7 +23,8 @@ graph TD
 
 - **Site Structure**: Main Blog articles hosted at root (`/`), professional profile & career details at `/about/`.
 - **Static Engine**: [Jekyll v4.3](https://jekyllrb.com/) with Liquid templates and fluid clamp typography.
-- **Content Management**: [Decap CMS](https://decapcms.org/) visual editor at `/admin/` with live preview (`cms-preview.css`). Posts, drafts and the Speaker page (`_data/speaker.yml`, under **Pages**) are editable there.
+- **Content Management**: [Decap CMS](https://decapcms.org/) visual editor at `/admin/` with live preview (`cms-preview.css`). Posts, drafts, talks, projects and the Speaker page (`_data/speaker.yml`, under **Pages**) are editable there.
+- **Talks and Projects**: each entry in `_talks/` or `_projects/` gets its own page. The Talks and Projects menu items appear once something is published.
 - **Authentication**: Standalone Cloudflare Worker (`cloudflare-oauth-worker`) providing secure GitHub 2FA OAuth authentication.
 - **Zero-Trust CI Pipeline**: Built using 100% native GitHub Actions (zero 3rd-party action dependencies). Every deploy regenerates the uncommitted CMS bundle (`admin/decap-cms.js`), including content-only commits.
 - **Runtime Environment**: Node.js **v22** pinned locally via [`mise`](https://mise.jdx.dev/) (`mise.toml`).
@@ -41,6 +42,7 @@ graph TD
 │   ├── page.html                # Plain Markdown pages
 │   └── post.html                # Article layout
 ├── _posts/                      # Blog articles in Markdown
+├── _projects/, _talks/          # One Markdown file per project or talk (created by Decap)
 ├── about/index.html             # Profile & career page (/about/)
 ├── admin/                       # Decap CMS visual editor & preview styles
 ├── assets/site.css              # Shared site styles

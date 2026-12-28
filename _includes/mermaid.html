@@ -1,0 +1,18 @@
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<script>
+  // Mermaid diagrams. The article surface is light in both themes, so one Mermaid theme fits.
+  (function () {
+    if (!window.mermaid) return;
+    document.querySelectorAll('pre code.language-mermaid, pre code.highlighter-rouge').forEach((code) => {
+      const text = code.textContent.trim();
+      if (/^(graph|flowchart|sequenceDiagram|gantt|classDiagram|stateDiagram|erDiagram)/.test(text)) {
+        const container = document.createElement('div');
+        container.className = 'mermaid';
+        container.textContent = text;
+        code.parentElement.replaceWith(container);
+      }
+    });
+    mermaid.initialize({ startOnLoad: false, theme: 'neutral', securityLevel: 'loose' });
+    mermaid.run({ querySelector: '.mermaid' });
+  })();
+</script>

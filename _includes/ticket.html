@@ -1,0 +1,16 @@
+{% assign talk = include.talk %}
+<a href="{{ talk.url }}" class="ticket">
+  <div class="ticket-stub">
+    <span class="ticket-day">{{ talk.date | date: "%d" }}</span>
+    <span>{{ talk.date | date: "%b %Y" }}</span>
+  </div>
+  <div class="ticket-body">
+    <div class="kicker">
+      {% if talk.event and talk.event != "" %}<span>{{ talk.event }}</span>{% endif %}
+      {% if talk.location and talk.location != "" %}<span>{{ talk.location }}</span>{% endif %}
+      <span class="upcoming" data-upcoming="{{ talk.date | date: '%Y-%m-%d' }}" hidden>Upcoming</span>
+    </div>
+    <h3>{{ talk.title }}</h3>
+    {% if talk.description and talk.description != "" %}<p>{{ talk.description }}</p>{% endif %}
+  </div>
+</a>

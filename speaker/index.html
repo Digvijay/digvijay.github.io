@@ -37,15 +37,22 @@ description: "Speaker bio for Digvijay Chauhan, Solution Engineer at Microsoft i
     </section>
 
     <div>
-      {% if speaker.photos and speaker.photos.size > 0 %}
-        <h2 class="section-title">Headshots</h2>
-        <div class="photos">
-          {% for photo in speaker.photos %}
+      {% comment %} Only uploaded images are shown; with none, the whole section is left out. {% endcomment %}
+      {% capture figures %}
+        {% for photo in speaker.photos %}
+          {% if photo.image and photo.image != "" %}
             <figure>
               <img src="{{ photo.image }}" alt="{{ photo.caption | escape }}" loading="lazy">
               <figcaption><span>{{ photo.caption }}</span><a href="{{ photo.image }}" download>Download</a></figcaption>
             </figure>
-          {% endfor %}
+          {% endif %}
+        {% endfor %}
+      {% endcapture %}
+      {% assign figures = figures | strip %}
+      {% if figures != "" %}
+        <h2 class="section-title">Headshots</h2>
+        <div class="photos">
+          {{ figures }}
         </div>
       {% endif %}
 
@@ -63,20 +70,14 @@ description: "Speaker bio for Digvijay Chauhan, Solution Engineer at Microsoft i
     </div>
   </div>
 
-  {% if speaker.talks and speaker.talks.size > 0 %}
+  {% if site.talks.size > 0 %}
     <section class="section" style="margin-top: 3.25rem;">
-      <h2 class="section-title">Talk topics</h2>
-      <div class="card-grid">
-        {% for talk in speaker.talks %}
-          <div class="card">
-            <h3>{{ talk.title }}</h3>
-            <p>{{ talk.summary }}</p>
-            {% if talk.link and talk.link != "" %}
-              <p><a href="{{ talk.link }}">See the talk</a></p>
-            {% endif %}
-          </div>
-        {% endfor %}
-      </div>
+      <h2 class="section-title">Recent talks</h2>
+      {% assign talks = site.talks | sort: "date" | reverse %}
+      {% for talk in talks limit:3 %}
+        {% include ticket.html talk=talk %}
+      {% endfor %}
+      <p class="back"><a href="/talks/">All talks</a></p>
     </section>
   {% endif %}
 </div>

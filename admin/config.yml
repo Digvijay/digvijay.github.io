@@ -44,6 +44,46 @@ collections:
       - { label: "Draft Flag", name: "draft", widget: "boolean", default: true, required: false }
       - { label: "Body", name: "body", widget: "markdown" }
 
+  - name: "talks"
+    label: "Talks"
+    label_singular: "Talk"
+    folder: "_talks"
+    create: true
+    slug: "{{slug}}"
+    sortable_fields: ["date", "title"]
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Date of the talk", name: "date", widget: "datetime", format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false }
+      - { label: "Event", name: "event", widget: "string", required: false }
+      - { label: "Location", name: "location", widget: "string", required: false }
+      - { label: "Summary", name: "description", widget: "text", required: false }
+      - { label: "Tags", name: "tags", widget: "list", required: false }
+      - { label: "Cover Image", name: "image", widget: "image", required: false }
+      - { label: "Slides link", name: "slides", widget: "string", required: false }
+      - { label: "Recording link", name: "recording", widget: "string", required: false }
+      - { label: "Code link", name: "code", widget: "string", required: false }
+      - { label: "Published (visible on the site)", name: "published", widget: "boolean", default: true, required: false }
+      - { label: "Body", name: "body", widget: "markdown", required: false }
+
+  - name: "projects"
+    label: "Projects"
+    label_singular: "Project"
+    folder: "_projects"
+    create: true
+    slug: "{{slug}}"
+    sortable_fields: ["date", "title"]
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Started (used for ordering)", name: "date", widget: "datetime", format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false }
+      - { label: "Status", name: "status", widget: "select", options: ["Live", "In progress", "Archived"], default: "In progress" }
+      - { label: "Summary", name: "description", widget: "text", required: false }
+      - { label: "Built with", name: "tags", widget: "list", required: false }
+      - { label: "Cover Image", name: "image", widget: "image", required: false }
+      - { label: "Live demo link", name: "demo", widget: "string", required: false }
+      - { label: "Source code link", name: "repo", widget: "string", required: false }
+      - { label: "Published (visible on the site)", name: "published", widget: "boolean", default: true, required: false }
+      - { label: "Body", name: "body", widget: "markdown", required: false }
+
   - name: "pages"
     label: "Pages"
     files:
@@ -70,11 +110,3 @@ collections:
             fields:
               - { label: "Image", name: "image", widget: "image" }
               - { label: "Caption", name: "caption", widget: "string" }
-          - label: "Talk topics"
-            name: "talks"
-            widget: "list"
-            required: false
-            fields:
-              - { label: "Title", name: "title", widget: "string" }
-              - { label: "Summary", name: "summary", widget: "text" }
-              - { label: "Link", name: "link", widget: "string", required: false }

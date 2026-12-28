@@ -10,6 +10,5 @@ facts:
   - label: Based in
     value: Stockholm, Sweden
   - label: Focus
-    value: Azure, AI apps and agents, .NET, security
+    value: Azure, AI apps and agents, .NET, security, Cloud Native, Open Source
 photos: []
-talks: []

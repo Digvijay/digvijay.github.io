@@ -1,0 +1,42 @@
+---
+layout: default
+title: "Projects | Digvijay Chauhan"
+description: "Projects built by Digvijay Chauhan."
+---
+
+<div class="band">
+  <div class="wrap">
+    <h1>Projects</h1>
+    <p class="lede">Things I have built, with their current state.</p>
+  </div>
+</div>
+
+<div class="wrap page-body">
+  {% assign projects = site.projects | sort: "date" | reverse %}
+  <div class="sheets">
+    {% for project in projects %}
+      {% assign status = project.status | default: "In progress" %}
+      <a href="{{ project.url }}" class="sheet">
+        <div class="sheet-art">
+          {% if project.image and project.image != "" %}
+            <img src="{{ project.image }}" alt="" loading="lazy">
+          {% else %}
+            <span aria-hidden="true">{{ project.title | slice: 0 | upcase }}</span>
+          {% endif %}
+        </div>
+        <div class="sheet-body">
+          <span class="stamp stamp-{{ status | slugify }}">{{ status }}</span>
+          <h2>{{ project.title }}</h2>
+          {% if project.description and project.description != "" %}<p>{{ project.description }}</p>{% endif %}
+          {% if project.tags and project.tags.size > 0 %}
+            <div class="tags">
+              {% for tag in project.tags %}<span class="tag">{{ tag }}</span>{% endfor %}
+            </div>
+          {% endif %}
+        </div>
+      </a>
+    {% else %}
+      <p>Nothing published yet.</p>
+    {% endfor %}
+  </div>
+</div>

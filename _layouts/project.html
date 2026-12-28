@@ -1,0 +1,43 @@
+---
+layout: default
+---
+
+{% assign status = page.status | default: "In progress" %}
+
+<div class="band band-post">
+  <div class="wrap">
+    <div class="kicker">
+      <span>Project</span>
+      <span class="stamp stamp-{{ status | slugify }}">{{ status }}</span>
+    </div>
+    <h1>{{ page.title }}</h1>
+    {% if page.description and page.description != "" %}
+      <p class="lede">{{ page.description }}</p>
+    {% endif %}
+    {% if page.tags and page.tags.size > 0 %}
+      <div class="tags">
+        {% for tag in page.tags %}<span class="tag">{{ tag }}</span>{% endfor %}
+      </div>
+    {% endif %}
+    <div class="actions">
+      {% if page.demo and page.demo != "" %}<a class="button button-primary" href="{{ page.demo }}">Live demo</a>{% endif %}
+      {% if page.repo and page.repo != "" %}<a class="button" href="{{ page.repo }}">Source code</a>{% endif %}
+    </div>
+  </div>
+</div>
+
+<div class="wrap page-body narrow">
+  {% assign has_image = false %}
+  {% if page.image and page.image != "" %}{% assign has_image = true %}{% endif %}
+  {% assign text = content | strip %}
+  {% if has_image or text != "" %}
+    <article class="card">
+      {% if has_image %}<img src="{{ page.image }}" alt="" class="hero-img">{% endif %}
+      <div class="prose">{{ content }}</div>
+    </article>
+  {% endif %}
+
+  <p class="back"><a href="/projects/">All projects</a></p>
+</div>
+
+{% include mermaid.html %}
