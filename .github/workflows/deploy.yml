@@ -20,29 +20,16 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-        with:
-          fetch-depth: 2
 
-      # Native git diff check - ZERO supply chain risk / 0ms overhead
-      - name: Check if package dependencies or admin code changed
-        id: filter
-        run: |
-          if git diff --name-only HEAD~1 HEAD | grep -qE "^(package.*\.json|admin/|\.github/workflows/)"; then
-            echo "code=true" >> $GITHUB_OUTPUT
-          else
-            echo "code=false" >> $GITHUB_OUTPUT
-          fi
-
-      # Only setup Node & install npm packages if dependencies/admin code changed
+      # admin/decap-cms.js is not committed and every deploy replaces the whole site,
+      # so it has to be generated on every run, including content-only commits
       - name: Setup Node.js
-        if: steps.filter.outputs.code == 'true'
         uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: 'npm'
 
       - name: Install dependencies & refresh CMS bundle
-        if: steps.filter.outputs.code == 'true'
         run: |
           npm ci
           npm run copy-cms

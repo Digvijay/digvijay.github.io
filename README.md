@@ -15,9 +15,8 @@ Source code for [digvijay.dev](https://digvijay.dev) - static blog and profile s
 ```mermaid
 graph TD
     A[✍️ Decap CMS / Markdown] -->|Git Commit & Push| B[🐙 GitHub main branch]
-    B -->|Native POSIX git diff| C[⚙️ GitHub Actions Workflow]
-    C -->|Content Only: Skip Node/npm| D[🚀 Jekyll Build]
-    C -->|Code/Deps Changed: Run Node 22 & copy-cms| D
+    B -->|Every push| C[⚙️ GitHub Actions Workflow]
+    C -->|Node 22: npm ci & copy-cms| D[🚀 Jekyll Build]
     D -->|Deploy HTML| E[🌐 Cloudflare CDN digvijay.dev]
     E -->|Serve Blog @ / & Profile @ /about/| F[📱 Mobile / Desktop Readers]
 ```
@@ -26,7 +25,7 @@ graph TD
 - **Static Engine**: [Jekyll v4.3](https://jekyllrb.com/) with Liquid templates and fluid clamp typography.
 - **Content Management**: [Decap CMS](https://decapcms.org/) visual editor at `/admin/` with custom dark-mode live preview (`cms-preview.css`).
 - **Authentication**: Standalone Cloudflare Worker (`cloudflare-oauth-worker`) providing secure GitHub 2FA OAuth authentication.
-- **Zero-Trust CI Pipeline**: Built using 100% native GitHub Actions & POSIX `git diff` script (zero 3rd-party action dependencies). Markdown edits skip Node/npm setup entirely for sub-18s builds.
+- **Zero-Trust CI Pipeline**: Built using 100% native GitHub Actions (zero 3rd-party action dependencies). Every deploy regenerates the uncommitted CMS bundle (`admin/decap-cms.js`), including content-only commits.
 - **Runtime Environment**: Node.js **v22** pinned locally via [`mise`](https://mise.jdx.dev/) (`mise.toml`).
 
 ---
@@ -34,7 +33,7 @@ graph TD
 ## 📂 Repository Structure
 
 ```text
-├── .github/workflows/deploy.yml # GitHub Actions Jekyll build & deploy workflow (Zero-trust native git diff)
+├── .github/workflows/deploy.yml # GitHub Actions Jekyll build & deploy workflow
 ├── _layouts/
 │   ├── default.html             # Main site shell & responsive header
 │   └── post.html                # Medium-style reading layout
