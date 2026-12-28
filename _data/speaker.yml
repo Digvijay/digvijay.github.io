@@ -1,0 +1,15 @@
+intro: Introducing me at an event? Copy a bio or get in touch.
+short_bio: Digvijay Chauhan is a Solution Engineer at Microsoft in Stockholm. He helps organisations architect cloud solutions on Microsoft Azure, AI applications and modern .NET platforms, drawing on more than 20 years of hands-on engineering experience.
+long_bio: |-
+  Digvijay Chauhan is a Solution Engineer at Microsoft, based in Stockholm, Sweden. He partners with organisations to architect resilient cloud solutions on Microsoft Azure, intelligent AI applications using Azure AI Foundry, Microsoft Fabric and WorkIQ, and modern .NET platform foundations.
+
+  He has more than 20 years of hands-on engineering experience across distributed systems, cloud-native microservices and security. Before joining Microsoft he worked at Avanade and SEB Pension. He is a Golden Kubestronaut.
+facts:
+  - label: Role
+    value: Solution Engineer at Microsoft
+  - label: Based in
+    value: Stockholm, Sweden
+  - label: Focus
+    value: Azure, AI apps and agents, .NET, security
+photos: []
+talks: []

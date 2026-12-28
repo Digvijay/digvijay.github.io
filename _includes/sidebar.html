@@ -1,0 +1,40 @@
+<aside class="sidebar">
+  <div class="author">
+    <img src="/images/logo.png" alt="">
+    <h2>Digvijay Chauhan</h2>
+    <div class="role">Solution Engineer @ Microsoft</div>
+    <p>Solution Engineer at Microsoft in Stockholm, Sweden. 20+ years of experience in cloud-native architecture, security, and systems engineering.</p>
+  </div>
+
+  <div>
+    <h2>Profiles</h2>
+    <ul class="link-list">
+      <li><a href="https://www.cncf.io/training/kubestronaut/?_sft_lf-country=se&_sfm_lf_person_golden=1" target="_blank" rel="noopener">Golden Kubestronaut</a></li>
+      <li><a href="https://learn.microsoft.com/en-gb/users/digvijayc/transcript/v260xtrkk6zo4mq" target="_blank" rel="noopener">MS Learn Transcript</a></li>
+      <li><a href="https://www.credly.com/users/digvijay-chauhan" target="_blank" rel="noopener">Credly Profile</a></li>
+      <li><a href="https://www.linkedin.com/in/digvijay" target="_blank" rel="noopener">LinkedIn Profile</a></li>
+      <li><a href="https://github.com/Digvijay" target="_blank" rel="noopener">GitHub (@Digvijay)</a></li>
+    </ul>
+  </div>
+
+  <div>
+    <h2>Recent Articles</h2>
+    <ul class="link-list">
+      {% for post in site.posts limit:5 %}
+        <li><a href="{{ post.url }}">{{ post.title }}<small>{{ post.date | date: "%b %d, %Y" }}</small></a></li>
+      {% endfor %}
+    </ul>
+  </div>
+
+  {% assign all_tags = site.posts | map: "tags" | join: "," | split: "," | uniq %}
+  {% if all_tags.size > 0 %}
+    <div>
+      <h2>Explore Topics</h2>
+      <div class="tags">
+        {% for tag in all_tags %}
+          <a href="/?tag={{ tag | url_encode }}" class="tag">#{{ tag }}</a>
+        {% endfor %}
+      </div>
+    </div>
+  {% endif %}
+</aside>

@@ -38,7 +38,7 @@
 
         return h('article', {},
           h('header', { className: 'post-header' },
-            dateStr ? h('div', { className: 'post-meta' }, '📅 ' + dateStr) : null,
+            dateStr ? h('div', { className: 'post-meta' }, dateStr) : null,
             h('h1', { className: 'post-title' }, title),
             description ? h('p', { className: 'post-description' }, description) : null
           ),

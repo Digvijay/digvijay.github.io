@@ -23,7 +23,7 @@ graph TD
 
 - **Site Structure**: Main Blog articles hosted at root (`/`), professional profile & career details at `/about/`.
 - **Static Engine**: [Jekyll v4.3](https://jekyllrb.com/) with Liquid templates and fluid clamp typography.
-- **Content Management**: [Decap CMS](https://decapcms.org/) visual editor at `/admin/` with custom dark-mode live preview (`cms-preview.css`).
+- **Content Management**: [Decap CMS](https://decapcms.org/) visual editor at `/admin/` with live preview (`cms-preview.css`). Posts, drafts and the Speaker page (`_data/speaker.yml`, under **Pages**) are editable there.
 - **Authentication**: Standalone Cloudflare Worker (`cloudflare-oauth-worker`) providing secure GitHub 2FA OAuth authentication.
 - **Zero-Trust CI Pipeline**: Built using 100% native GitHub Actions (zero 3rd-party action dependencies). Every deploy regenerates the uncommitted CMS bundle (`admin/decap-cms.js`), including content-only commits.
 - **Runtime Environment**: Node.js **v22** pinned locally via [`mise`](https://mise.jdx.dev/) (`mise.toml`).
@@ -34,15 +34,20 @@ graph TD
 
 ```text
 ├── .github/workflows/deploy.yml # GitHub Actions Jekyll build & deploy workflow
+├── _data/speaker.yml            # Speaker page content (editable in Decap)
+├── _includes/sidebar.html       # Author card, links, recent posts and topics
 ├── _layouts/
-│   ├── default.html             # Main site shell & responsive header
-│   └── post.html                # Medium-style reading layout
+│   ├── default.html             # Main site shell: header, menu, theme toggle
+│   ├── page.html                # Plain Markdown pages
+│   └── post.html                # Article layout
 ├── _posts/                      # Blog articles in Markdown
 ├── about/index.html             # Profile & career page (/about/)
 ├── admin/                       # Decap CMS visual editor & preview styles
+├── assets/site.css              # Shared site styles
 ├── cloudflare-oauth-worker/     # OAuth worker for GitHub 2FA authentication
 ├── index.html                   # Main site homepage (Blog listing)
 ├── mise.toml                    # Environment runtime pin (Node 22)
+├── speaker/index.html           # Speaker bio page (/speaker/)
 └── CNAME                        # Custom domain binding (digvijay.dev)
 ```
 
