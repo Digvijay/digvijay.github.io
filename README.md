@@ -23,7 +23,8 @@ graph TD
 
 - **Site Structure**: Main Blog articles hosted at root (`/`), professional profile & career details at `/about/`.
 - **Static Engine**: [Jekyll v4.3](https://jekyllrb.com/) with Liquid templates and fluid clamp typography.
-- **Content Management**: [Decap CMS](https://decapcms.org/) visual editor at `/admin/` with live preview (`cms-preview.css`). Posts, drafts, talks, projects and the Speaker page (`_data/speaker.yml`, under **Pages**) are editable there.
+- **Content Management**: [Decap CMS](https://decapcms.org/) visual editor at `/admin/` with live preview (`cms-preview.css`). Posts, talks, projects and the Speaker page (`_data/speaker.yml`, under **Pages**) are editable there.
+- **Drafts**: every post lives in `_posts/`. A draft has `published: false`; in the editor, switch **Published** on and press Publish to put it on the site.
 - **Talks and Projects**: each entry in `_talks/` or `_projects/` gets its own page. The Talks and Projects menu items appear once something is published.
 - **Authentication**: Standalone Cloudflare Worker (`cloudflare-oauth-worker`) providing secure GitHub 2FA OAuth authentication.
 - **Zero-Trust CI Pipeline**: Built using 100% native GitHub Actions (zero 3rd-party action dependencies). Every deploy regenerates the uncommitted CMS bundle (`admin/decap-cms.js`), including content-only commits.

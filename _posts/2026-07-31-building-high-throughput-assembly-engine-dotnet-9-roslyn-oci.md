@@ -5,10 +5,10 @@ date: 2026-07-31 10:00:00 +0000
 description: "A deep dive into C# 13, Roslyn CSharpSyntaxTree manipulations, OCI Distribution Spec v1 registry integration, and Wasmtime sandboxed plugins."
 tags: [DotNet, Architecture, Csharp, OpenSource, Performance]
 image: "/images/ghost_migration_hero.png"
-draft: true
+published: false
 ---
 
-In my [previous post](/drafts/why-llm-code-generation-is-broken-ast-assembly), I shared some thoughts on why token-by-token code generation hits a wall for enterprise apps and why I believe deterministic assembly is a path worth exploring. 
+In my [previous post](/blog/why-llm-code-generation-is-broken-ast-assembly/), I shared some thoughts on why token-by-token code generation hits a wall for enterprise apps and why I believe deterministic assembly is a path worth exploring. 
 
 After putting those ideas down on paper, I didn't want to leave it as just a philosophical opinion. So over the weekend, I rolled up my sleeves and built a working proof-of-concept called **[Beloved](https://github.com/Digvijay/beloved)**. 
 

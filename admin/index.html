@@ -17,6 +17,9 @@
     // 1. Register external blog preview CSS file
     CMS.registerPreviewStyle('/admin/cms-preview.css');
 
+    // Decap hands list fields over as Immutable lists
+    const toArray = (value) => (value && value.toJS ? value.toJS() : value || []);
+
     // 2. Register React preview template for Decap CMS
     const PostPreview = createClass({
       render: function() {
@@ -44,22 +47,66 @@
           .filter(Boolean)
           .join(' · ');
 
+        const tags = toArray(entry.getIn(['data', 'tags']));
+        const links = [['demo', 'Live demo'], ['repo', 'Source code'], ['slides', 'Slides'], ['recording', 'Recording'], ['code', 'Code']]
+          .map(([field, label]) => ({ label, url: entry.getIn(['data', field]) }))
+          .filter((link) => link.url);
+        const audio = entry.getIn(['data', 'audio']);
+
         return h('article', {},
+          entry.getIn(['data', 'published']) === false
+            ? h('div', { className: 'draft-note' }, 'Draft: not visible on the site until Published is switched on')
+            : null,
           h('header', { className: 'post-header' },
             meta ? h('div', { className: 'post-meta' }, meta) : null,
             h('h1', { className: 'post-title' }, title),
-            description ? h('p', { className: 'post-description' }, description) : null
+            description ? h('p', { className: 'post-description' }, description) : null,
+            tags.length ? h('div', { className: 'tags' }, tags.map((tag) => h('span', { className: 'tag', key: tag }, tag))) : null,
+            links.length ? h('div', { className: 'links' }, links.map((link) => h('a', { className: 'link', key: link.label, href: link.url, target: '_blank', rel: 'noopener' }, link.label))) : null
           ),
-          image ? h('img', { src: this.props.getAsset(image), className: 'hero-preview-img' }) : null,
+          audio ? h('audio', { controls: true, src: this.props.getAsset(audio).toString() }) : null,
+          image ? h('img', { src: this.props.getAsset(image).toString(), className: 'hero-preview-img' }) : null,
           h('div', { className: 'prose' }, body)
         );
       }
     });
 
+    const SpeakerPreview = createClass({
+      render: function() {
+        const data = this.props.entry.get('data');
+        const bio = (heading, text) => h('section', { className: 'prose' },
+          h('h2', {}, heading),
+          String(text || '').split(/\n\s*\n/).filter(Boolean).map((paragraph, i) => h('p', { key: i }, paragraph))
+        );
+        const facts = toArray(data.get('facts'));
+        const photos = toArray(data.get('photos')).filter((photo) => photo.image);
+
+        return h('article', {},
+          h('header', { className: 'post-header' },
+            h('h1', { className: 'post-title' }, 'Speaker bio'),
+            h('p', { className: 'post-description' }, data.get('intro'))
+          ),
+          bio('Short bio', data.get('short_bio')),
+          bio('Longer bio', data.get('long_bio')),
+          photos.length ? h('div', {},
+            h('h2', {}, 'Headshots'),
+            photos.map((photo, i) => h('figure', { key: i },
+              h('img', { src: this.props.getAsset(photo.image).toString(), className: 'hero-preview-img' }),
+              h('figcaption', {}, photo.caption)
+            ))
+          ) : null,
+          facts.length ? h('div', {},
+            h('h2', {}, 'At a glance'),
+            h('dl', {}, facts.map((fact, i) => h('div', { key: i }, h('dt', {}, fact.label), h('dd', {}, fact.value))))
+          ) : null
+        );
+      }
+    });
+
     CMS.registerPreviewTemplate('blog', PostPreview);
-    CMS.registerPreviewTemplate('drafts', PostPreview);
     CMS.registerPreviewTemplate('talks', PostPreview);
     CMS.registerPreviewTemplate('projects', PostPreview);
+    CMS.registerPreviewTemplate('speaker', SpeakerPreview);
   </script>
 </body>
 </html>

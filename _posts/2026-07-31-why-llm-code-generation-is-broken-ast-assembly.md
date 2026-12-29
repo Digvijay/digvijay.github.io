@@ -5,7 +5,7 @@ date: 2026-07-31 10:00:00 +0000
 description: "Why token-by-token code generation in tools like Lovable and Cursor hits a cost and reliability ceiling—and how deterministic AST assembly with OCI modules changes the game."
 tags: [AI, Architecture, DotNet, Kubernetes, SystemDesign]
 image: "/images/ghost_migration_hero.png"
-draft: true
+published: false
 ---
 
 Don't get me wrong - I love GitHub Copilot, Claude, ChatGPT, and all the wonderful AI code-generation tools we have come to admire over the last couple of years. However, I feel there is a fundamental flaw in how we approach AI-based code generation. Most of these tools, whether Cursor, Lovable, or v0, operate on a fundamental assumption: **AI code generation should happen token-by-token, line-by-line, in real time.** and as visually appealing as it is, it hits a severe architectural ceiling when building enterprise applications. I am sure the teams behind these tools are aware of this, but the user experience of watching code stream line-by-line is just too compelling to move away from this approach. And honestly, there is nothing wrong with this approach for 90% of the use cases out there. However, for enterprise applications, this approach leaves a lot to be desired. This post is just my personal opinion on this approach and if you disagree with me, I would love to hear your thoughts in the comments below. I have also included my implementation plan for this approach in my GitHub repository for [Beloved](https://github.com/Digvijay/beloved).

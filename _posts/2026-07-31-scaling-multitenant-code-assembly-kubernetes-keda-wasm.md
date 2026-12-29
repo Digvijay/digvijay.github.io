@@ -5,10 +5,10 @@ date: 2026-07-31 10:00:00 +0000
 description: "How to deploy a multi-tenant AI assembly control plane on Kubernetes using ASP.NET Core 9, MassTransit, KEDA auto-scalers, and in-cluster OCI registries."
 tags: [Kubernetes, KEDA, Azure, CloudNative, DevOps]
 image: "/images/ghost_migration_hero.png"
-draft: true
+published: false
 ---
 
-In the first two posts of this series, I shared my thoughts on [why deterministic code assembly makes sense](/drafts/why-llm-code-generation-is-broken-ast-assembly) and [how the .NET 9 Roslyn engine works under the hood](/drafts/building-high-throughput-assembly-engine-dotnet-9-roslyn-oci). 
+In the first two posts of this series, I shared my thoughts on [why deterministic code assembly makes sense](/blog/why-llm-code-generation-is-broken-ast-assembly/) and [how the .NET 9 Roslyn engine works under the hood](/blog/building-high-throughput-assembly-engine-dotnet-9-roslyn-oci/). 
 
 Today, I want to tackle the cloud infrastructure side of the equation.
 

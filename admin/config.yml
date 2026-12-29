@@ -6,42 +6,35 @@ backend:
   auth_endpoint: auth
 
 publish_mode: simple
+# GitHub Pages has no per-save preview deployments, so the "Check for Preview" button never resolves
+show_preview_links: false
 
 media_folder: "images"
 public_folder: "/images"
 
 collections:
+  # Drafts and published posts share one folder: Jekyll skips anything with published: false
   - name: "blog"
-    label: "Published Posts"
+    label: "Posts"
+    label_singular: "Post"
     folder: "_posts"
     create: true
     slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    summary: "{{published | ternary('', 'DRAFT: ')}}{{title}}"
+    sortable_fields: ["date", "title"]
+    view_filters:
+      - { label: "Drafts", field: "published", pattern: false }
+      - { label: "Published", field: "published", pattern: true }
     editor:
       preview: true
     fields:
+      - { label: "Published (visible on the site)", name: "published", widget: "boolean", default: false, required: false, hint: "Off keeps this a draft. Turn it on, then press Publish to put it on the site." }
       - { label: "Title", name: "title", widget: "string" }
       - { label: "Description", name: "description", widget: "text", required: false }
       - { label: "Publish Date", name: "date", widget: "datetime" }
       - { label: "Tags", name: "tags", widget: "list", required: false }
       - { label: "Cover Image", name: "image", widget: "image", required: false }
       - { label: "Audio Track / Podcast (Optional)", name: "audio", widget: "file", required: false }
-      - { label: "Body", name: "body", widget: "markdown" }
-
-  - name: "drafts"
-    label: "Drafts & Work in Progress"
-    folder: "_drafts"
-    create: true
-    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
-    editor:
-      preview: true
-    fields:
-      - { label: "Title", name: "title", widget: "string" }
-      - { label: "Description", name: "description", widget: "text", required: false }
-      - { label: "Publish Date", name: "date", widget: "datetime" }
-      - { label: "Tags", name: "tags", widget: "list", required: false }
-      - { label: "Cover Image", name: "image", widget: "image", required: false }
-      - { label: "Audio Track / Podcast (Optional)", name: "audio", widget: "file", required: false }
-      - { label: "Draft Flag", name: "draft", widget: "boolean", default: true, required: false }
       - { label: "Body", name: "body", widget: "markdown" }
 
   - name: "talks"
@@ -90,8 +83,6 @@ collections:
       - name: "speaker"
         label: "Speaker page"
         file: "_data/speaker.yml"
-        editor:
-          preview: false
         fields:
           - { label: "Intro line", name: "intro", widget: "string" }
           - { label: "Short bio", name: "short_bio", widget: "text" }

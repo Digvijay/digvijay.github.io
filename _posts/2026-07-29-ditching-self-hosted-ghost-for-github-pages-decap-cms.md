@@ -5,6 +5,7 @@ date: 2026-07-28 20:00:00 +0000
 description: "How I migrated my personal blog from self-hosted Ghost to a zero-cost, zero-maintenance static architecture with GitHub 2FA authentication, a lean CI pipeline, and a visual WYSIWYG editor."
 tags: [Ghost, GitHubPages, Cloudflare, Architecture, Security]
 image: "/images/ghost_migration_hero.png"
+published: true
 ---
 
 For a long time, I ran my personal website and blog (`digvijay.dev`) on a self-hosted **Ghost** instance running in my homelab, exposed to the world via **Cloudflare Tunnels**. 
