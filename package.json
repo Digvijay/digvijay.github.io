@@ -6,6 +6,6 @@
     "copy-cms": "cp node_modules/decap-cms/dist/decap-cms.js admin/decap-cms.js"
   },
   "dependencies": {
-    "decap-cms": "^3.18.0"
+    "decap-cms": "^3.20.0"
   }
 }
